@@ -1,0 +1,217 @@
+<div class="sticky top-0 z-20 border-b border-slate-200/70 bg-white/70 backdrop-blur">
+    <app-header></app-header>
+</div>
+
+<div class="min-h-screen bg-gradient-to-br from-cyan-50 via-white to-indigo-50 flex items-center justify-center p-6">
+
+    <div class="relative w-full max-w-2xl">
+        <div class="absolute -inset-1 bg-gradient-to-r from-cyan-400 to-indigo-500 rounded-3xl blur opacity-30"></div>
+
+        <div class="relative bg-white/90 backdrop-blur-xl shadow-2xl rounded-3xl p-8 border border-white">
+
+            <h2 class="text-3xl font-bold text-slate-800 text-center mb-2">
+                Create Appointment
+            </h2>
+            <p class="text-sm text-slate-500 text-center mb-6">
+                Select patient, dentist, surgery and schedule time
+            </p>
+
+            <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="relative" (clickOutside)="openPatient=false">
+                        <label class="text-xs text-slate-500">Patient</label>
+
+                        <button type="button" (click)="openPatient = !openPatient"
+                            class="w-full mt-1 flex justify-between items-center p-3 rounded-xl border border-slate-200 bg-white hover:border-cyan-400 transition">
+
+                            <span class="text-slate-700">
+                                {{ selectedPatient ? (selectedPatient?.firstName + ' ' + selectedPatient?.lastName) :
+                                'Select Patient' }}
+                            </span>
+
+                            <svg class="w-5 h-5 text-slate-400 transition-transform duration-300"
+                                [class.rotate-180]="openDentist" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+
+                        <div *ngIf="openPatient"
+                            class="absolute z-50 mt-2 w-full bg-white border rounded-xl shadow-lg overflow-hidden">
+
+                            <input type="text" (input)="onSearch($event)" placeholder="Search patient..."
+                                class="w-full p-2 border-b outline-none text-sm" />
+
+                            <div *ngFor="let p of filteredPatients" (click)="selectPatient(p)"
+                                class="p-3 hover:bg-cyan-50 cursor-pointer text-sm">
+                                {{ p.firstName }} {{ p.lastName }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative" (clickOutside)="openDentist=false">
+                        <label class="text-xs text-slate-500">Dentist</label>
+
+                        <button type="button" (click)="openDentist = !openDentist"
+                            class="w-full mt-1 flex justify-between items-center p-3 rounded-xl border border-slate-200 bg-white hover:border-indigo-400 transition">
+
+                            <span class="text-slate-700">
+                                {{ selectedDentist ? (selectedDentist?.firstName + ' ' + selectedDentist?.lastName) :
+                                'Select Dentist' }}
+                            </span>
+
+                            <svg class="w-5 h-5 text-slate-400 transition-transform duration-300"
+                                [class.rotate-180]="openDentist" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+
+                        <div *ngIf="openDentist"
+                            class="absolute z-50 mt-2 w-full bg-white border rounded-xl shadow-lg overflow-hidden">
+
+                            <div *ngFor="let d of dentists" (click)="selectDentist(d)"
+                                class="p-3 hover:bg-indigo-50 cursor-pointer text-sm">
+                                Dr. {{ d.firstName }} {{ d.lastName }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative md:col-span-2" (clickOutside)="openSurgery=false">
+                        <label class="text-xs text-slate-500">Surgery</label>
+
+                        <button type="button" (click)="openSurgery = !openSurgery"
+                            class="w-full mt-1 flex justify-between items-center p-3 rounded-xl border border-slate-200 bg-white hover:border-emerald-400 transition">
+
+                            <span>
+                                {{ selectedSurgery?.name || 'Select Surgery' }}
+                            </span>
+
+                            <svg class="w-5 h-5 text-slate-400 transition-transform duration-300"
+                                [class.rotate-180]="openSurgery" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+
+                        <div *ngIf="openSurgery"
+                            class="absolute z-50 mt-2 w-full bg-white border rounded-xl shadow-lg overflow-hidden">
+
+                            <div *ngFor="let s of surgeries" (click)="selectSurgery(s)"
+                                class="p-3 hover:bg-emerald-50 cursor-pointer text-sm">
+                                {{ s.name }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+
+                        <label class="text-xs text-slate-500">Appointment Date</label>
+                        <button type="button" (click)="openCalendar = !openCalendar" class="w-full mt-1 flex items-center justify-between px-4 py-3 rounded-xl
+                               border border-slate-200 bg-white shadow-sm
+                               hover:border-blue-400 hover:shadow-md transition">
+
+                            <span class="text-slate-700">
+                                {{ form.value.appointmentDate || 'Select date' }}
+                            </span>
+                            <svg class="w-5 h-5 text-slate-400 transition-transform duration-300"
+                                [class.rotate-180]="openCalendar" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div *ngIf="openCalendar"
+                            class="absolute z-50 mt-2 w-full bg-white border border-slate-100 rounded-2xl shadow-xl p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <button (click)="prevMonth()" class="text-slate-500 hover:text-blue-500">‹</button>
+
+                                <div class="text-sm font-semibold text-slate-700">
+                                    {{ currentMonth | date:'MMMM yyyy' }}
+                                </div>
+
+                                <button (click)="nextMonth()" class="text-slate-500 hover:text-blue-500">›</button>
+                            </div>
+                            <div class="grid grid-cols-7 text-xs text-slate-500 text-center mb-2">
+                                <div *ngFor="let d of weekDays">{{ d }}</div>
+                            </div>
+
+                            <div class="grid grid-cols-7 gap-1 text-sm">
+
+                                <div *ngFor="let day of calendarDays" (click)="!isPastDate(day) && selectDate(day)"
+                                    class="p-2 rounded-lg text-center transition border" [ngClass]="{
+                                'cursor-not-allowed opacity-40 bg-slate-100': isPastDate(day),
+                                'cursor-pointer hover:bg-blue-50 hover:text-blue-600': !isPastDate(day),
+                                'bg-blue-500 text-white': form.value.appointmentDate === (day | date:'yyyy-MM-dd')
+                              }">
+
+                                    {{ day?.getDate() }}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="relative">
+
+                        <label class="text-xs text-slate-500">Appointment Time</label>
+                        <button type="button" (click)="openTime = !openTime" class="w-full mt-1 flex items-center justify-between px-4 py-3 rounded-xl
+                               border border-slate-200 bg-white shadow-sm
+                               hover:border-blue-400 hover:shadow-md transition">
+
+                            <span class="text-slate-700">
+                                {{ form.value.appointmentTime || 'Select time' }}
+                            </span>
+                            <svg class="w-5 h-5 text-slate-400 transition-transform duration-300"
+                                [class.rotate-180]="openTime" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div *ngIf="openTime"
+                            class="absolute z-50 mt-2 w-full bg-white border border-slate-100 rounded-2xl shadow-xl overflow-hidden">
+
+                            <div class="p-3 grid grid-cols-3 gap-2 max-h-60 overflow-y-auto">
+
+                                <div *ngFor="let t of timeSlots" (click)="selectTime(t)" class="px-3 py-2 text-sm text-center rounded-xl cursor-pointer
+                                   border border-slate-100
+                                   hover:bg-blue-50 hover:border-blue-300
+                                   transition" [class.bg-blue-500]="form.value.appointmentTime === t"
+                                    [class.text-white]="form.value.appointmentTime === t">
+
+                                    {{ t }}
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <!-- <button type="submit"
+                    class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-semibold shadow-lg hover:scale-[1.02] transition">
+                    Create Appointment
+                </button> -->
+                <button type="submit" [disabled]="isLoading || this.form.invalid"
+                    class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 text-white font-semibold shadow-lg transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+
+                    <svg *ngIf="isLoading" class="w-5 h-5 animate-spin drop-shadow-md" viewBox="0 0 50 50" fill="none">
+
+                        <circle cx="25" cy="25" r="20" stroke="currentColor" stroke-width="5" opacity="0.2" />
+
+                        <circle cx="25" cy="25" r="20" stroke="currentColor" stroke-width="5" stroke-linecap="round"
+                            stroke-dasharray="90" stroke-dashoffset="60" />
+                    </svg>
+                    <span>
+                        Create Appointment
+                    </span>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>

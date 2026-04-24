@@ -1,0 +1,61 @@
+<div class="sticky top-0 z-50 border-b border-slate-200/60 bg-white/80 backdrop-blur-md">
+
+    <div class="app-container flex items-center justify-between py-3">
+        <a class="flex items-center gap-3 group" routerLink="/" aria-label="Go to home">
+
+            <div
+                class="h-10 w-10 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-500 flex items-center justify-center shadow-sm">
+                <span class="text-white font-bold text-sm">B</span>
+            </div>
+
+            <div class="leading-tight">
+                <div class="text-[15px] font-semibold text-slate-900 group-hover:text-cyan-600 transition">
+                    {{ clinicName }}
+                </div>
+                <div class="text-xs text-slate-500">
+                    Appointments • Cleaning • Invisalign
+                </div>
+            </div>
+
+        </a>
+        <nav class="hidden md:flex items-center gap-1">
+
+            <a class="px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition"
+                routerLink="/" routerLinkActive="bg-slate-100 text-slate-900"
+                [routerLinkActiveOptions]="{ exact: true }">
+                Home
+            </a>
+
+            <a class="px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition"
+                routerLink="/services" routerLinkActive="bg-slate-100 text-slate-900">
+                Services
+            </a>
+
+            <a class="px-3 py-2 text-sm font-medium text-slate-600 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition"
+                routerLink="/contact" routerLinkActive="bg-slate-100 text-slate-900">
+                Contact
+            </a>
+
+        </nav>
+        <div class="flex items-center gap-3">
+            <a class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 
+            text-white text-sm font-medium shadow-sm hover:shadow-md hover:scale-[1.02] transition cursor-pointer"
+                (click)="goToBooking()">
+                Book appointment
+            </a>
+            <button *ngIf="isLoggedIn()" (click)="goToAppointments()" class="text-sm font-medium text-cyan-600 px-3 py-1.5 rounded-lg border border-cyan-200 
+                       hover:border-cyan-400 hover:bg-cyan-50 hover:text-cyan-700 
+                       transition shadow-sm hover:shadow-md cursor-pointer">
+
+                View appointments
+
+            </button>
+            <button *ngIf="isLoggedIn()" (click)="logout()"
+                class="text-sm font-medium text-slate-500 hover:text-red-600 hover:underline transition">
+                Sign out
+            </button>
+
+        </div>
+
+    </div>
+</div>

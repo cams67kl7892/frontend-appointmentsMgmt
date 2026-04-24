@@ -1,0 +1,111 @@
+<div class="min-h-dvh bg-gradient-to-b from-cyan-50 via-slate-50 to-white">
+  <!-- Top bar -->
+  <!-- <div class="border-b border-cyan-100/70 bg-white/70 backdrop-blur">
+    <div class="app-container flex items-center justify-between py-2 text-sm text-slate-600">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+          Open today 9:00 AM – 6:00 PM
+        </span>
+        <span class="hidden sm:inline">|</span>
+        <span class="hidden sm:inline">Emergency? Call (555) 014-1122</span>
+      </div>
+    </div>
+  </div> -->
+
+  <!-- Nav -->
+  <!-- <header class="sticky top-0 z-20 border-b border-slate-200/70 bg-white/70 backdrop-blur">
+    <div class="app-container flex items-center justify-between py-4">
+      <a class="flex items-center gap-3" routerLink="/" aria-label="Go to home">
+        <img src="assets/logo.svg" alt="BrightSmile logo" class="h-10 w-10 select-none" width="40" height="40"
+          loading="eager" decoding="async" />
+        <div class="leading-tight">
+          <div class="text-base font-semibold text-slate-900">{{ clinicName }}</div>
+          <div class="text-xs text-slate-500">Appointments • Cleaning • Invisalign</div>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-2 md:flex">
+        <a class="app-navlink" routerLink="/" routerLinkActive="app-navlink-active"
+          [routerLinkActiveOptions]="{ exact: true }">Home</a>
+        <a class="app-navlink" routerLink="/services" routerLinkActive="app-navlink-active">Services</a>
+        <a class="app-navlink" routerLink="/contact" routerLinkActive="app-navlink-active">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a class="app-btn-dark" routerLink="/contact" fragment="book">
+          Book appointment
+        </a>
+      </div>
+    </div>
+  </header> -->
+
+  <header class="sticky top-0 z-20 border-b border-slate-200/70 bg-white/70 backdrop-blur">
+    <app-header></app-header>
+  </header>
+  <main class="app-container py-10">
+    <div
+      class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-72 bg-[radial-gradient(circle_at_20%_10%,rgba(6,182,212,0.22),transparent_45%),radial-gradient(circle_at_80%_10%,rgba(59,130,246,0.18),transparent_45%)]">
+    </div>
+    <div class="max-w-2xl">
+      <h1 class="app-heading text-3xl font-semibold text-slate-900 sm:text-4xl">
+        Our <span class="app-heading-gradient">services</span>
+      </h1>
+      <p class="app-lead mt-3">
+        Everything you need for preventive, cosmetic, and restorative dentistry. (Next step: connect these to real
+        appointment types and
+        durations.)
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="app-card p-6">
+        <div class="text-sm font-semibold text-slate-900">Cleanings</div>
+        <p class="mt-2 text-sm text-slate-600">Gentle scaling & polish, gum checks, and prevention plans.</p>
+      </div>
+      <div class="app-card p-6">
+        <div class="text-sm font-semibold text-slate-900">Whitening</div>
+        <p class="mt-2 text-sm text-slate-600">In-office and take-home options for a brighter smile.</p>
+      </div>
+      <div class="app-card p-6">
+        <div class="text-sm font-semibold text-slate-900">Fillings</div>
+        <p class="mt-2 text-sm text-slate-600">Tooth-colored composite fillings with comfort-first care.</p>
+      </div>
+      <div class="app-card p-6">
+        <div class="text-sm font-semibold text-slate-900">Invisalign consult</div>
+        <p class="mt-2 text-sm text-slate-600">Straighten teeth with a custom plan and transparent aligners.</p>
+      </div>
+      <div class="app-card p-6">
+        <div class="text-sm font-semibold text-slate-900">Emergency visits</div>
+        <p class="mt-2 text-sm text-slate-600">Same-day pain relief, repairs, and urgent evaluations.</p>
+      </div>
+      <div class="app-card p-6">
+        <div class="text-sm font-semibold text-slate-900">Crowns & bridges</div>
+        <p class="mt-2 text-sm text-slate-600">Restore function and aesthetics with durable materials.</p>
+      </div>
+    </div>
+
+    <div class="mt-10 app-card p-8">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div class="text-lg font-semibold text-slate-900">Ready to book?</div>
+          <div class="mt-1 text-sm text-slate-600">Pick a service and we’ll find the next available time.</div>
+        </div>
+        <a class="app-btn-primary" routerLink="/contact" fragment="book" (click)="goToBooking()">
+          Book appointment
+        </a>
+      </div>
+    </div>
+
+    <footer class="pb-10 pt-10 text-sm text-slate-500">
+      <div class="flex flex-col gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>© {{ clinicName }}. All rights reserved.</div>
+        <div class="flex gap-4">
+          <a class="hover:text-slate-700" routerLink="/">Home</a>
+          <a class="hover:text-slate-700" routerLink="/services">Services</a>
+          <a class="hover:text-slate-700" routerLink="/contact">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+</div>

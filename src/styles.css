@@ -1,1 +1,82 @@
-/* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* App base look */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
+
+/* Small reusable helpers (kept minimal) */
+.app-container {
+  @apply mx-auto max-w-6xl px-4;
+}
+
+.app-card {
+  @apply rounded-3xl border border-slate-200/70 bg-white/80 shadow-sm backdrop-blur;
+}
+
+.app-btn-primary {
+  @apply inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-cyan-600 to-sky-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:from-cyan-700 hover:to-sky-700;
+}
+
+.app-btn-dark {
+  @apply inline-flex items-center justify-center rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-slate-800;
+}
+
+.app-btn-outline {
+  @apply inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50;
+}
+
+/* Buttons: hover/active/focus states */
+.app-btn-primary,
+.app-btn-dark,
+.app-btn-outline {
+  @apply transition active:translate-y-px;
+}
+
+.app-btn-primary:focus-visible,
+.app-btn-dark:focus-visible,
+.app-btn-outline:focus-visible {
+  @apply outline-none ring-2 ring-cyan-400 ring-offset-2 ring-offset-white;
+}
+
+/* Nav links */
+.app-navlink {
+  @apply relative rounded-lg px-2 py-1 text-base font-semibold text-slate-700 transition hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white;
+}
+
+.app-navlink::after {
+  content: '';
+  @apply absolute inset-x-2 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-gradient-to-r from-cyan-600 to-sky-600 transition;
+}
+
+.app-navlink:hover::after {
+  @apply scale-x-100;
+}
+
+.app-navlink-active {
+  @apply text-slate-900;
+}
+
+.app-navlink-active::after {
+  @apply scale-x-100;
+}
+
+/* Typography helpers */
+.app-heading {
+  @apply tracking-tight;
+}
+
+.app-heading-gradient {
+  @apply bg-gradient-to-r from-cyan-700 via-sky-700 to-indigo-700 bg-clip-text text-transparent;
+}
+
+.app-lead {
+  @apply text-base leading-relaxed text-slate-600 sm:text-lg;
+}

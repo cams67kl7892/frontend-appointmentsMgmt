@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="BrightSmile logo">
+  <defs>
+    <linearGradient id="g" x1="18" y1="10" x2="110" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#06b6d4"/>
+      <stop offset="0.55" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+    <filter id="s" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <!-- rounded tile -->
+  <rect x="14" y="14" width="100" height="100" rx="26" fill="url(#g)" filter="url(#s)"/>
+
+  <!-- simple tooth mark -->
+  <path
+    d="M64 38c-8.8 0-16 6.9-16 15.4 0 6.2 2.9 12 4.9 16 1.9 3.8 3.1 6.7 3.2 8.7.1 3.7 1.8 6.9 4.4 8.9 1.1.9 2.5.6 3.1-.7l3-6.4c.4-.8 1.2-1.2 2-1.2s1.6.4 2 1.2l3 6.4c.6 1.3 2 1.6 3.1.7 2.6-2 4.3-5.2 4.4-8.9.1-2 1.3-4.9 3.2-8.7 2-4 4.9-9.8 4.9-16C80 44.9 72.8 38 64 38Z"
+    fill="#fff"
+    fill-opacity="0.95"
+  />
+
+  <!-- sparkle -->
+  <path
+    d="M89 42l2.3 5.6L97 50l-5.7 2.4L89 58l-2.4-5.6L81 50l5.6-2.4L89 42Z"
+    fill="#e0f2fe"
+    fill-opacity="0.95"
+  />
+</svg>
+

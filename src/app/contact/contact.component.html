@@ -1,0 +1,73 @@
+<div class="min-h-dvh bg-gradient-to-b from-cyan-50 via-slate-50 to-white">
+  <!-- Top bar -->
+  <!-- <div class="border-b border-cyan-100/70 bg-white/70 backdrop-blur">
+    <div class="app-container flex items-center justify-between py-2 text-sm text-slate-600">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+          Open today 9:00 AM – 6:00 PM
+        </span>
+        <span class="hidden sm:inline">|</span>
+        <span class="hidden sm:inline">Emergency? Call (555) 014-1122</span>
+      </div>
+    </div>
+  </div> -->
+
+  <!-- Nav -->
+  <header class="sticky top-0 z-20 border-b border-slate-200/70 bg-white/70 backdrop-blur">
+    <header class="sticky top-0 z-20 border-b border-slate-200/70 bg-white/70 backdrop-blur">
+      <app-header></app-header>
+    </header>
+  </header>
+
+  <main class="app-container py-10">
+    <div
+      class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-72 bg-[radial-gradient(circle_at_20%_10%,rgba(6,182,212,0.22),transparent_45%),radial-gradient(circle_at_80%_10%,rgba(99,102,241,0.16),transparent_45%)]">
+    </div>
+    <div class="max-w-2xl">
+      <h1 class="app-heading text-3xl font-semibold text-slate-900 sm:text-4xl">
+        Contact <span class="app-heading-gradient">& booking</span>
+      </h1>
+      <p class="app-lead mt-3">
+        Reach the clinic, ask a question, or request an appointment. (Next we’ll wire this up to real appointment
+        management.)
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-2">
+      <div class="app-card p-8">
+        <h2 class="text-xl font-semibold text-slate-900">Contact details</h2>
+        <div class="mt-5 space-y-3 text-sm">
+          <div class="flex items-center justify-between rounded-2xl bg-slate-50 p-4">
+            <span class="text-slate-600">Phone</span>
+            <a class="font-semibold text-slate-900 hover:text-sky-700" href="tel:5550141122">(555) 014-1122</a>
+          </div>
+          <div class="flex items-center justify-between rounded-2xl bg-slate-50 p-4">
+            <span class="text-slate-600">Email</span>
+            <a class="font-semibold text-slate-900 hover:text-sky-700"
+              href="mailto:hello@brightsmile.example">hello&#64;brightsmile.example</a>
+          </div>
+          <div class="flex items-center justify-between rounded-2xl bg-slate-50 p-4">
+            <span class="text-slate-600">Address</span>
+            <span class="font-semibold text-slate-900">123 Main St, Suite 4</span>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-2xl bg-slate-50 p-4 text-sm text-slate-600">
+          For emergencies outside business hours, leave a voicemail and we’ll call back as soon as possible.
+        </div>
+      </div>
+    </div>
+
+    <footer class="pb-10 pt-10 text-sm text-slate-500">
+      <div class="flex flex-col gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>© {{ clinicName }}. All rights reserved.</div>
+        <div class="flex gap-4">
+          <a class="hover:text-slate-700" routerLink="/">Home</a>
+          <a class="hover:text-slate-700" routerLink="/services">Services</a>
+          <a class="hover:text-slate-700" routerLink="/contact">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+</div>

@@ -1,0 +1,103 @@
+<div class="sticky top-0 z-20 border-b border-slate-200/70 bg-white/70 backdrop-blur">
+    <app-header></app-header>
+</div>
+
+
+<div class="p-6 space-y-5">
+
+    <div class="flex items-center justify-between">
+        <h2 class="text-xl font-semibold text-slate-800">
+            Appointments
+        </h2>
+
+        <input placeholder="Search..."
+            class="px-4 py-2 border rounded-xl focus:ring-2 focus:ring-cyan-200 outline-none" />
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-lg border overflow-hidden">
+
+        <table class="w-full text-sm">
+
+            <thead class="bg-gradient-to-r from-cyan-50 to-indigo-50 text-xs uppercase text-slate-600">
+                <tr>
+                    <th class="p-4 text-left">ID</th>
+                    <th class="p-4 text-left">Patient</th>
+                    <th class="p-4 text-left">Dentist</th>
+                    <th class="p-4 text-left">Surgery</th>
+                    <th class="p-4 text-left">Date</th>
+                    <th class="p-4 text-left">Time</th>
+                </tr>
+            </thead>
+
+            <!-- BODY -->
+            <tbody>
+
+                <tr *ngFor="let a of appointments" class="border-t hover:bg-slate-50 transition">
+
+                    <td class="p-4 font-medium text-slate-500">
+                        #{{ a.appointmentId }}
+                    </td>
+
+                    <td class="p-4 font-medium text-slate-700">
+                        {{ a.patient.firstName }} {{ a.patient.lastName }}
+                    </td>
+
+                    <td class="p-4 text-slate-600">
+                        Dr. {{ a.dentist.firstName }} {{ a.dentist.lastName }}
+                    </td>
+
+                    <td class="p-4">
+                        <span class="px-3 py-1 text-xs rounded-full bg-emerald-100 text-emerald-600">
+                            {{ a.surgery.name }}
+                        </span>
+                    </td>
+
+                    <td class="p-4 text-slate-600">
+                        {{ a.appointmentDate }}
+                    </td>
+
+                    <td class="p-4 text-slate-600">
+                        {{ a.appointmentTime }}
+                    </td>
+
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+    <div class="flex items-center justify-center gap-2 mt-6">
+
+        <!-- PREVIOUS -->
+        <button (click)="prevPage()" [disabled]="page === 0"
+            class="px-4 py-2 rounded-lg border bg-white hover:bg-slate-50 disabled:opacity-40">
+
+            Prev
+        </button>
+
+        <!-- PAGE NUMBERS -->
+        <div class="flex items-center gap-2">
+
+            <button *ngFor="let p of pages" (click)="goToPageSafe(p)"
+                class="px-3 py-1 rounded-lg border text-sm transition" [ngClass]="{
+        'bg-cyan-500 text-white shadow-md': p !== '...' && p === page + 1,
+        'bg-white hover:bg-slate-50': p !== '...' && p !== page + 1,
+        'cursor-default text-slate-400': p === '...'
+      }">
+
+                {{ p }}
+
+            </button>
+
+        </div>
+
+        <!-- NEXT -->
+        <button (click)="nextPage()" [disabled]="page === totalPages - 1"
+            class="px-4 py-2 rounded-lg border bg-white hover:bg-slate-50 disabled:opacity-40">
+
+            Next
+        </button>
+
+    </div>
+
+</div>
